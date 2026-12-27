@@ -18,7 +18,7 @@ MODULOS_SENAMHI = ["EJECUTAR_SENAMHI", "EJECUTAR_SENAMHI_CLIMA"]
 
 def main():
     cuaderno = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
-    entorno = {"__name__": "__main__"}
+    entorno = {"__name__": "__main__", "flujo_resumen": "senamhi"}
 
     for celda in cuaderno["cells"]:
         fuente = "".join(celda["source"])

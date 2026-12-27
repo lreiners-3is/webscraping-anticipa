@@ -12,7 +12,7 @@ NOTEBOOK = Path(__file__).resolve().parent.parent / "Webscraping_Consolidado.ipy
 
 def main():
     cuaderno = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
-    entorno = {"__name__": "__main__"}
+    entorno = {"__name__": "__main__", "flujo_resumen": "nube"}
 
     for celda in cuaderno["cells"]:
         fuente = "".join(celda["source"])

@@ -4,7 +4,7 @@ name: SENAMHI
 # flujo corre en un runner propio (el PC, etiqueta "senamhi").
 # Se lanza al terminar cada corrida de "Extracción", para no coincidir con su
 # sincronización con Drive, y también a mano.
-# Solo lee y escribe las carpetas del SENAMHI en Drive (CARPETAS).
+# Solo lee y escribe las carpetas del SENAMHI en Drive (CARPETAS) y su resumen.
 on:
   workflow_run:
     workflows: ["Extracción"]
@@ -89,7 +89,7 @@ jobs:
           .venv\Scripts\python scripts\ejecutar_senamhi.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      # Solo se suben las carpetas del SENAMHI; el resto de OUTPUT no se toca.
+      # Solo se suben las carpetas del SENAMHI y su resumen.
       # Sube también si un módulo falló, para no perder lo del otro.
       - name: Subir a Drive
         if: always() && steps.traer.outcome == 'success'
@@ -98,6 +98,9 @@ jobs:
             & $env:RCLONE sync (Join-Path $env:CARPETA_LOCAL $c) "$env:REMOTO/$c" --checksum --max-delete 20 --exclude "*.part"
             if ($LASTEXITCODE) { throw "No se pudo subir $c a Drive" }
           }
+          $nombre = "resumen_ejecucion_senamhi.json"
+          & $env:RCLONE copyto (Join-Path $env:CARPETA_LOCAL $nombre) "$env:REMOTO/$nombre" --checksum
+          if ($LASTEXITCODE) { throw "No se pudo subir $nombre a Drive" }
           "Subida a Drive completa"
 
       - name: Limpiar

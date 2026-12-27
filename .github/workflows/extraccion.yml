@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p "$CARPETA_LOCAL"
           rclone mkdir "$REMOTO"
-          rclone copy "$REMOTO" "$CARPETA_LOCAL" --checksum --stats 1m --stats-one-line
+          rclone copy "$REMOTO" "$CARPETA_LOCAL" --checksum --exclude "/resumen_ejecucion_senamhi.json" --stats 1m --stats-one-line
 
       - name: Ejecutar la extracción
         env:
@@ -68,6 +68,6 @@ jobs:
       - name: Sincronizar con Drive
         if: always() && steps.traer.outcome == 'success'
         run: |
-          rclone sync "$CARPETA_LOCAL" "$REMOTO" --checksum --max-delete 100 \
+          rclone sync "$CARPETA_LOCAL" "$REMOTO" --checksum --exclude "/resumen_ejecucion_senamhi.json" --max-delete 100 \
             --exclude "*.part" --exclude "*.tmp" --stats 1m --stats-one-line
           echo "Sincronización con Drive completa"
