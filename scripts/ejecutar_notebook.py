@@ -11,6 +11,7 @@ NOTEBOOK = Path(__file__).resolve().parent.parent / "Webscraping_Consolidado.ipy
 
 
 def main():
+    sys.path.insert(0, str(NOTEBOOK.parent))
     cuaderno = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
     entorno = {"__name__": "__main__", "flujo_resumen": "nube"}
 
